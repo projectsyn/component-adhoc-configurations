@@ -24,6 +24,33 @@ Base directory in which the ad-hoc manifests are saved in the tenant repo.
 
 The component will copy any files saved at the path indicated by `manifests_path` in the tenant repo to the cluster catalog.
 
+== `global_security_manifests`
+
+[horizontal]
+type:: object
+
+This parameter configures the component's global security adhoc manifests feature.
+
+=== `global_security_manifests.path`
+
+[horizontal]
+type:: string
+default:: `security-manifests/${facts:distribution}`
+
+The path in the global defaults repository from which the component copies global security adhoc manifests.
+
+TIP: This mechanism is primarily intended to allow operators to deploy fleetwide security mitigations via GitOps.
+
+NOTE: Currently, there's no mechanism to exclude individual clusters when deploying a manifest through this mechanism.
+
+=== `global_security_manifests.optional`
+
+[horizontal]
+type:: boolean
+default:: `false`
+
+When this parameter is set to true, the component doesn't fail compilation when the path configured in `global_security_manifests.path` isn't present in the cluster's global defaults repository.
+
 == Examples
 
 === Shared manifests for all clusters of a tenant

@@ -4,3 +4,6 @@ parameters:
       multi_tenant: true
     argocd_ignore_differences: {}
     manifests_path: manifests/${cluster:name}
+    global_security_manifests:
+      path: security-manifests/${facts:distribution}
+      optional: false
