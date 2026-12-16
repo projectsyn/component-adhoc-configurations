@@ -24,50 +24,32 @@ Base directory in which the ad-hoc manifests are saved in the tenant repo.
 
 The component will copy any files saved at the path indicated by `manifests_path` in the tenant repo to the cluster catalog.
 
-== `patch_subdirectories`
-type:: list
-default:: `[]`
-
-A list of subdirectories of `manifests_path` in which the component should search for `Patch` resources.
-This allows users to store partial `Patch` resources in a subdirectory of `manifests_path` without having to manage the patch-operator RBAC themselves.
-
-== `patches`
-
-Section to configure ServiceAccount and ClusterRoleBinding which will be used for object patches.
-
-=== `serviceaccount`
+== `global_security_manifests`
 
 [horizontal]
-type:: dict
-default::
-+
-[source,yaml]
-----
-create: true
-name: adhoc-configurations-manager
-----
+type:: object
 
-The ServiceAccount to create (or use if `create` is false).
-When `create` is false, a `ServiceAccount` with the given name must exist in the namespace in which the patch-operator is installed.
+This parameter configures the component's global security adhoc manifests feature.
 
-=== `clusterrolebinding`
+=== `global_security_manifests.path`
 
 [horizontal]
-type:: dict
-default::
-+
-[source,yaml]
-----
-create: true
-clusterrole_name: cluster-admin
-----
+type:: string
+default:: `security-manifests/${facts:distribution}`
 
-Configuration for ClusterRoleBinding.
-The ClusterRoleBinding will only be created if field `create` is true.
-Otherwise the user needs to ensure that the ServiceAccount used for the `Patch` objects has sufficient permissions to apply the patches.
+The path in the global defaults repository from which the component copies global security adhoc manifests.
 
-The ClusterRoleBinding will refer to a ClusterRole with name `clusterrole_name`.
-The component won't create a ClusterRole, but instead expects that the referenced role exists already.
+TIP: This mechanism is primarily intended to allow operators to deploy fleetwide security mitigations via GitOps.
+
+NOTE: Currently, there's no mechanism to exclude individual clusters when deploying a manifest through this mechanism.
+
+=== `global_security_manifests.optional`
+
+[horizontal]
+type:: boolean
+default:: `false`
+
+When this parameter is set to true, the component doesn't fail compilation when the path configured in `global_security_manifests.path` isn't present in the cluster's global defaults repository.
 
 == Examples
 

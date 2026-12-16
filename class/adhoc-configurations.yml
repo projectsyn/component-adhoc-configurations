@@ -8,4 +8,9 @@ parameters:
       - input_paths:
           - inventory/classes/${cluster:tenant}/${adhoc_configurations:manifests_path}
         input_type: copy
-        output_path: adhoc-configurations/
+        output_path: adhoc-configurations/cluster/
+      - input_paths:
+          - inventory/classes/global/${adhoc_configurations:global_security_manifests:path}
+        input_type: copy
+        output_path: adhoc-configurations/global-security/
+        ignore_missing: ${adhoc_configurations:global_security_manifests:optional}
